@@ -1,0 +1,656 @@
+/* ==========================================================================
+   Carbon-inspired design tokens
+   Based on IBM Carbon Design System color palette & spacing
+   https://carbondesignsystem.com
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap');
+
+:root {
+  /* Gray scale (Carbon Gray 100 → 10) */
+  --cds-gray-100: #161616;
+  --cds-gray-90: #262626;
+  --cds-gray-80: #393939;
+  --cds-gray-70: #525252;
+  --cds-gray-60: #6f6f6f;
+  --cds-gray-50: #8d8d8d;
+  --cds-gray-40: #a8a8a8;
+  --cds-gray-30: #c6c6c6;
+  --cds-gray-20: #e0e0e0;
+  --cds-gray-10: #f4f4f4;
+
+  /* Blue scale (Carbon Blue) */
+  --cds-blue-60: #0f62fe;
+  --cds-blue-70: #0043ce;
+  --cds-blue-80: #002d9c;
+  --cds-blue-10: #edf5ff;
+  --cds-blue-20: #d0e2ff;
+
+  /* Support colors */
+  --cds-red-60: #da1e28;
+  --cds-red-10: #fff1f1;
+  --cds-green-60: #198038;
+  --cds-green-10: #defbe6;
+  --cds-yellow-30: #f1c21b;
+
+  /* Semantic tokens */
+  --cds-background: #ffffff;
+  --cds-background-hover: var(--cds-gray-10);
+  --cds-background-active: var(--cds-gray-20);
+  --cds-background-selected: var(--cds-gray-20);
+  --cds-layer-01: var(--cds-gray-10);
+  --cds-layer-02: #ffffff;
+  --cds-border-subtle: var(--cds-gray-20);
+  --cds-border-strong: var(--cds-gray-50);
+  --cds-text-primary: var(--cds-gray-100);
+  --cds-text-secondary: var(--cds-gray-70);
+  --cds-text-placeholder: var(--cds-gray-40);
+  --cds-text-on-color: #ffffff;
+  --cds-text-inverse: #ffffff;
+  --cds-link-primary: var(--cds-blue-60);
+  --cds-interactive: var(--cds-blue-60);
+  --cds-interactive-hover: var(--cds-blue-70);
+  --cds-support-error: var(--cds-red-60);
+  --cds-support-success: var(--cds-green-60);
+  --cds-support-warning: var(--cds-yellow-30);
+  --cds-focus: var(--cds-blue-60);
+
+  /* Layout */
+  --cds-header-height: 48px;
+  --cds-sidebar-width: 256px;
+  --cds-panel-width: 320px;
+  --cds-spacing-03: 8px;
+  --cds-spacing-04: 12px;
+  --cds-spacing-05: 16px;
+  --cds-spacing-06: 24px;
+  --cds-spacing-07: 32px;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--cds-text-primary);
+  background: var(--cds-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Layout shell
+   ========================================================================== */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* --- Header (Carbon UI Shell) --- */
+
+.app-header {
+  height: var(--cds-header-height);
+  background: var(--cds-gray-100);
+  color: var(--cds-text-inverse);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--cds-spacing-05);
+  gap: 0;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.app-header h1 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  padding: 0 var(--cds-spacing-05) 0 0;
+  border-right: 1px solid var(--cds-gray-80);
+  margin-right: var(--cds-spacing-05);
+  line-height: var(--cds-header-height);
+}
+
+.app-header a {
+  color: var(--cds-gray-30);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 0 var(--cds-spacing-05);
+  height: var(--cds-header-height);
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.11s, color 0.11s;
+}
+
+.app-header a:hover {
+  background: var(--cds-gray-80);
+  color: var(--cds-text-inverse);
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.app-body > * {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* --- Sidebar (Carbon Side Nav) --- */
+
+.sidebar {
+  width: var(--cds-sidebar-width);
+  background: var(--cds-layer-01);
+  border-right: 1px solid var(--cds-border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-secondary);
+  padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-03);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--cds-spacing-05);
+  height: 32px;
+  text-decoration: none;
+  color: var(--cds-text-secondary);
+  font-size: 14px;
+  border-left: 4px solid transparent;
+  transition: background 0.11s, color 0.11s;
+}
+
+.sidebar-item:hover {
+  background: var(--cds-background-hover);
+  color: var(--cds-text-primary);
+}
+
+.sidebar-item.active {
+  background: var(--cds-background-selected);
+  color: var(--cds-text-primary);
+  font-weight: 600;
+  border-left-color: var(--cds-interactive);
+}
+
+.sidebar-item .meta {
+  font-size: 12px;
+  color: var(--cds-text-placeholder);
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Main content
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* --- Toolbar --- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--cds-spacing-03);
+  padding: 0 var(--cds-spacing-05);
+  height: var(--cds-header-height);
+  border-bottom: 1px solid var(--cds-border-subtle);
+  background: var(--cds-background);
+  flex-shrink: 0;
+}
+
+.toolbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: auto;
+  color: var(--cds-text-primary);
+}
+
+.toolbar .dirty-badge {
+  background: var(--cds-support-warning);
+  color: var(--cds-gray-100);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 0;
+  letter-spacing: 0.16px;
+}
+
+/* ==========================================================================
+   Buttons (Carbon-style)
+   ========================================================================== */
+
+button {
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.16px;
+  padding: 0 16px;
+  height: 32px;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--cds-layer-01);
+  color: var(--cds-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.11s, box-shadow 0.11s;
+  outline: none;
+  position: relative;
+}
+
+button:hover {
+  background: var(--cds-background-hover);
+}
+
+button:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--cds-focus), inset 0 0 0 2px var(--cds-background);
+}
+
+button:active {
+  background: var(--cds-background-active);
+}
+
+button:disabled {
+  color: var(--cds-text-placeholder);
+  background: var(--cds-layer-01);
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--cds-interactive);
+  color: var(--cds-text-on-color);
+  padding: 0 64px 0 16px;
+}
+
+button.primary:hover {
+  background: var(--cds-interactive-hover);
+}
+
+button.primary:disabled {
+  background: var(--cds-gray-30);
+  color: var(--cds-text-placeholder);
+}
+
+button.active {
+  background: var(--cds-background-selected);
+  color: var(--cds-interactive);
+}
+
+/* Ghost button style for header/toolbar actions */
+button.ghost {
+  background: transparent;
+  color: var(--cds-text-inverse);
+  padding: 0 var(--cds-spacing-05);
+  height: var(--cds-header-height);
+}
+
+button.ghost:hover {
+  background: var(--cds-gray-80);
+}
+
+/* ==========================================================================
+   BPMN Canvas
+   ========================================================================== */
+
+.editor-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  background: var(--cds-background);
+}
+
+.canvas-container .bjs-container {
+  height: 100% !important;
+}
+
+/* ==========================================================================
+   Properties panel (right side)
+   ========================================================================== */
+
+.properties-panel {
+  width: var(--cds-panel-width);
+  border-left: 1px solid var(--cds-border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--cds-layer-01);
+}
+
+.properties-panel h3 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-secondary);
+  padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-03);
+  border-bottom: 1px solid var(--cds-border-subtle);
+}
+
+.properties-panel .empty {
+  padding: var(--cds-spacing-05);
+  color: var(--cds-text-placeholder);
+  font-size: 14px;
+}
+
+.element-info {
+  padding: var(--cds-spacing-04) var(--cds-spacing-05);
+}
+
+.element-info dt {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-secondary);
+  margin-top: var(--cds-spacing-04);
+}
+
+.element-info dt:first-child {
+  margin-top: 0;
+}
+
+.element-info dd {
+  margin: 4px 0 0 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--cds-text-primary);
+}
+
+/* ==========================================================================
+   Comments
+   ========================================================================== */
+
+.comments-section {
+  border-top: 1px solid var(--cds-border-subtle);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.comment {
+  padding: var(--cds-spacing-04) var(--cds-spacing-05);
+  border-bottom: 1px solid var(--cds-border-subtle);
+}
+
+.comment:hover {
+  background: var(--cds-background-hover);
+}
+
+.comment .author {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--cds-text-primary);
+}
+
+.comment .time {
+  font-size: 12px;
+  color: var(--cds-text-placeholder);
+  margin-left: var(--cds-spacing-03);
+}
+
+.comment .text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--cds-text-secondary);
+}
+
+.comment-form {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--cds-border-subtle);
+  margin-top: auto;
+}
+
+.comment-form input {
+  flex: 1;
+  padding: 0 var(--cds-spacing-05);
+  height: 40px;
+  border: none;
+  border-bottom: 1px solid var(--cds-border-strong);
+  background: var(--cds-layer-02);
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--cds-text-primary);
+  outline: none;
+  transition: border-color 0.11s;
+}
+
+.comment-form input::placeholder {
+  color: var(--cds-text-placeholder);
+}
+
+.comment-form input:focus {
+  border-bottom-color: var(--cds-focus);
+  outline: 1px solid var(--cds-focus);
+  outline-offset: -1px;
+}
+
+.comment-form button {
+  height: 40px;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Loading / Error
+   ========================================================================== */
+
+.loading {
+  padding: var(--cds-spacing-07);
+  text-align: center;
+  color: var(--cds-text-secondary);
+  font-size: 14px;
+}
+
+.error-msg {
+  padding: var(--cds-spacing-05);
+  margin: var(--cds-spacing-05);
+  background: var(--cds-red-10);
+  border-left: 3px solid var(--cds-support-error);
+  color: var(--cds-text-primary);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Page header
+   ========================================================================== */
+
+.page-header {
+  padding: var(--cds-spacing-06) var(--cds-spacing-05) var(--cds-spacing-05);
+}
+
+.page-header h2 {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cds-text-primary);
+  line-height: 1.4;
+}
+
+.page-header-desc {
+  color: var(--cds-text-secondary);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Structured list (Carbon structured-list pattern)
+   ========================================================================== */
+
+.structured-list {
+  margin: 0 var(--cds-spacing-05) var(--cds-spacing-06);
+}
+
+.structured-list-head {
+  /* empty — purely structural */
+}
+
+.structured-list-row {
+  display: flex;
+  border-bottom: 1px solid var(--cds-border-subtle);
+  transition: background 0.11s;
+}
+
+.structured-list-row--header {
+  border-bottom: 1px solid var(--cds-border-strong);
+}
+
+.structured-list-row--header .structured-list-cell {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32px;
+  text-transform: uppercase;
+  color: var(--cds-text-secondary);
+  padding: var(--cds-spacing-03) var(--cds-spacing-05);
+}
+
+.structured-list-row--link {
+  text-decoration: none;
+  color: var(--cds-text-primary);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.structured-list-row--link:hover {
+  background: var(--cds-background-hover);
+}
+
+.structured-list-row--link:focus-visible {
+  outline-color: var(--cds-focus);
+}
+
+.structured-list-cell {
+  padding: var(--cds-spacing-05);
+  font-size: 14px;
+  color: var(--cds-text-secondary);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+
+.structured-list-cell--name {
+  font-weight: 600;
+  color: var(--cds-text-primary);
+  flex: 2;
+}
+
+.structured-list-cell--desc {
+  flex: 3;
+  color: var(--cds-text-secondary);
+}
+
+.structured-list-cell--meta {
+  font-size: 12px;
+  letter-spacing: 0.32px;
+  color: var(--cds-text-placeholder);
+}
+
+/* ==========================================================================
+   Toasts (Carbon inline notification style)
+   ========================================================================== */
+
+.toast-container {
+  position: fixed;
+  bottom: var(--cds-spacing-05);
+  right: var(--cds-spacing-05);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-spacing-03);
+  z-index: 9000;
+  max-width: 380px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--cds-spacing-04) var(--cds-spacing-05);
+  background: var(--cds-gray-90);
+  color: var(--cds-text-inverse);
+  font-size: 14px;
+  line-height: 1.43;
+  border-left: 3px solid var(--cds-gray-60);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  animation: toast-in 0.15s ease-out;
+}
+
+.toast.error {
+  background: var(--cds-red-10);
+  color: var(--cds-text-primary);
+  border-left-color: var(--cds-support-error);
+}
+
+.toast.success {
+  background: var(--cds-green-10);
+  color: var(--cds-text-primary);
+  border-left-color: var(--cds-support-success);
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Carbon-style link */
+a.cds-link {
+  color: var(--cds-link-primary);
+  text-decoration: none;
+}
+
+a.cds-link:hover {
+  text-decoration: underline;
+}
+
+/* Breadcrumb-style back link */
+.toolbar a {
+  color: var(--cds-link-primary);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.toolbar a:hover {
+  text-decoration: underline;
+}
