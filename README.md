@@ -84,24 +84,33 @@ import { currentDiagramStore } from 'stores';
 
 This makes stores untestable without the full singleton graph, prevents per-subtree scoping, and creates circular dependency chains.
 
-This demo provides stores via React Context:
+This demo provides stores via React Context, with **global stores** at the app root and **local stores** scoped to the subtree that needs them:
 
 ```jsx
-// Providing
+// Global store — lives for the app's lifetime
 <StoreProvider>
   <App />
 </StoreProvider>
 
-// Consuming
+// Local store — created/destroyed with the component
+<DiagramEditorStoreProvider key={diagramId}>
+  <DiagramPageContent />
+</DiagramEditorStoreProvider>
+
+// Consuming (same hook regardless of scope)
 const editorStore = useDiagramEditorStore();
 
-// Testing — just override what you need
-<StoreProvider stores={{ diagramEditorStore: mockStore }}>
+// Testing — just pass a mock store
+<DiagramEditorStoreProvider store={mockStore}>
   <ComponentUnderTest />
-</StoreProvider>
+</DiagramEditorStoreProvider>
 ```
 
-**Where to look:** [`src/stores/StoreProvider.jsx`](src/stores/StoreProvider.jsx)
+Local stores eliminate the init/reset problem: when `diagramId` changes, React unmounts the provider, the old store is garbage collected, and a fresh one is created. No manual `reset()` needed.
+
+**Where to look:**
+- Global store provider → [`src/stores/StoreProvider.jsx`](src/stores/StoreProvider.jsx)
+- Local store provider → [`src/stores/DiagramEditorStoreContext.jsx`](src/stores/DiagramEditorStoreContext.jsx)
 
 ### 5. Small Focused Stores Instead of God Stores
 
@@ -124,22 +133,25 @@ Neither store makes API calls. Neither knows about the other.
 
 The assessed codebase has a manual `init()`/`reset()` lifecycle where pages must call the right methods on the right stores in the right order. The Diagram page resets 17 stores across 2 components. A `useWaitForCleanupsToComplete` hack delays rendering by one tick so old cleanups run before new inits.
 
-This demo lets React own the lifecycle:
+This demo lets React own the lifecycle. The `DiagramEditorStore` is a **local store** scoped to the editor subtree via `key={diagramId}` — when the diagram changes, the entire subtree (including the store) is unmounted and recreated:
 
 ```jsx
+// DiagramPage mounts a local store provider
+<DiagramEditorStoreProvider key={diagramId}>
+  <DiagramPageContent />
+</DiagramEditorStoreProvider>
+
+// BpmnEditor creates/destroys the modeler via useEffect
 useEffect(() => {
-  // Init: create modeler, attach event listeners
   const modeler = await initModeler(container, xml);
 
   return () => {
-    // Cleanup: destroy modeler, reset store — automatic on unmount
-    modeler.destroy();
-    editorStore.reset();
+    modeler.destroy(); // cleanup on unmount — store is GC'd automatically
   };
 }, [xml]);
 ```
 
-No init/reset cascades. No timing hacks. Component mount = init, unmount = cleanup.
+No init/reset cascades. No timing hacks. No `reset()` method on the store. Component mount = init, unmount = cleanup.
 
 **Where to look:** [`src/components/BpmnEditor.jsx`](src/components/BpmnEditor.jsx)
 
@@ -223,10 +235,11 @@ src/
     client.js              Thin fetch wrapper (no state)
     queries.js             TanStack Query hooks + key factories
   stores/
-    configure.js           MobX enforceActions + guards
-    DiagramEditorStore.js  Editor client state (~70 lines)
-    UIStore.js             App UI state (~40 lines)
-    StoreProvider.jsx      React Context DI
+    configure.js                  MobX enforceActions + guards
+    DiagramEditorStore.js         Editor client state (~60 lines)
+    DiagramEditorStoreContext.jsx Local store provider + hook
+    UIStore.js                    App UI state (~40 lines)
+    StoreProvider.jsx             Global store provider (UIStore)
   components/
     BpmnEditor.jsx         bpmn-js with proper lifecycle
     PropertiesPanel.jsx    MobX-observed selection display

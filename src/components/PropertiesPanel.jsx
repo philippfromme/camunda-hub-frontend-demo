@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite';
-import { useDiagramEditorStore } from '../stores/StoreProvider';
+import { useDiagramEditorStore } from '../stores/DiagramEditorStoreContext';
 
 export const PropertiesPanel = observer(function PropertiesPanel() {
   const editorStore = useDiagramEditorStore();

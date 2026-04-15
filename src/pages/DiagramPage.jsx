@@ -13,16 +13,26 @@ import { useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { observer } from 'mobx-react-lite';
 import { useDiagram, useUpdateDiagram } from '../api/queries';
-import { useDiagramEditorStore, useUIStore } from '../stores/StoreProvider';
+import { useUIStore } from '../stores/StoreProvider';
+import { DiagramEditorStoreProvider, useDiagramEditorStore } from '../stores/DiagramEditorStoreContext';
 import { BpmnEditor } from '../components/BpmnEditor';
 import { PropertiesPanel } from '../components/PropertiesPanel';
 import { CommentsPanel } from '../components/CommentsPanel';
 
 export const DiagramPage = observer(function DiagramPage() {
   const { diagramId } = useParams();
+
+  return (
+    <DiagramEditorStoreProvider key={diagramId}>
+      <DiagramPageContent diagramId={diagramId} />
+    </DiagramEditorStoreProvider>
+  );
+});
+
+const DiagramPageContent = observer(function DiagramPageContent({ diagramId }) {
   const { data: diagram, isLoading, error } = useDiagram(diagramId);
-  const updateDiagram = useUpdateDiagram();
   const editorStore = useDiagramEditorStore();
+  const updateDiagram = useUpdateDiagram();
   const uiStore = useUIStore();
 
   // Keep latest XML for save — we don't need this in MobX,

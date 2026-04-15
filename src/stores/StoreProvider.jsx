@@ -5,13 +5,15 @@
 // Stores are:
 // - Created per React subtree (or per app if truly global)
 // - Provided via Context
-// - Consumed via hooks (useUIStore, useDiagramEditorStore)
+// - Consumed via hooks (useUIStore)
 // - Testable: wrap component in <StoreProvider stores={{...}}> with mocks
+//
+// Local stores (e.g. DiagramEditorStore) have their own providers —
+// see DiagramEditorStoreContext.jsx for the pattern.
 // ============================================================================
 
 import { createContext, useContext, useMemo } from 'react';
 import { UIStore } from './UIStore';
-import { DiagramEditorStore } from './DiagramEditorStore';
 
 const StoreContext = createContext(null);
 
@@ -19,7 +21,6 @@ export function StoreProvider({ children, stores: overrides }) {
   const stores = useMemo(
     () => ({
       uiStore: new UIStore(),
-      diagramEditorStore: new DiagramEditorStore(),
       ...overrides,
     }),
     // Only create once per mount — stores are long-lived
@@ -38,8 +39,4 @@ function useStore(name) {
 
 export function useUIStore() {
   return useStore('uiStore');
-}
-
-export function useDiagramEditorStore() {
-  return useStore('diagramEditorStore');
 }

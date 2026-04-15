@@ -58,12 +58,4 @@ export class DiagramEditorStore {
   get hasSelection() {
     return this.selectedElementId !== null;
   }
-
-  reset() {
-    this.modeler = null;
-    this.selectedElementId = null;
-    this.activeTool = 'hand';
-    this.isPanelOpen = true;
-    this.isDirty = false;
-  }
 }

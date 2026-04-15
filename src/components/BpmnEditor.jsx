@@ -12,7 +12,7 @@ import { useEffect, useRef, useCallback } from 'react';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import BpmnModeler from 'bpmn-js/lib/Modeler';
-import { useDiagramEditorStore } from '../stores/StoreProvider';
+import { useDiagramEditorStore } from '../stores/DiagramEditorStoreContext';
 
 import 'bpmn-js/dist/assets/diagram-js.css';
 import 'bpmn-js/dist/assets/bpmn-js.css';
@@ -84,9 +84,6 @@ export const BpmnEditor = observer(function BpmnEditor({ xml, onXmlChange }) {
       if (modeler) {
         modeler.destroy();
       }
-      runInAction(() => {
-        editorStore.reset();
-      });
     };
   }, [xml, initModeler, editorStore]);
 
